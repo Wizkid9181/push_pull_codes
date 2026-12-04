@@ -1,0 +1,278 @@
+:root {
+  color-scheme: light;
+  --ink: #172b3a;
+  --muted: #657783;
+  --accent: #bd8b45;
+  --accent-dark: #096b68;
+  --line: #e5e9e7;
+  --paper: #fffefa;
+  --background: #eaf0ef;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 48px 24px;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgb(189 139 69 / 14%), transparent 32rem),
+    radial-gradient(ellipse at 90% 92%, rgb(9 107 104 / 12%), transparent 34rem),
+    var(--background);
+  color: var(--ink);
+  font: 16px/1.7 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.cv {
+  position: relative;
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: 0 78px 72px;
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid rgb(23 43 58 / 6%);
+  border-radius: 8px;
+  box-shadow: 0 28px 80px rgb(23 43 58 / 13%), 0 3px 12px rgb(23 43 58 / 5%);
+}
+
+.cv::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 7px;
+  background: linear-gradient(90deg, var(--accent-dark), #1b8580 58%, var(--accent));
+  content: "";
+}
+
+header {
+  position: relative;
+  margin: 0 -78px;
+  padding: 62px 78px 42px;
+  background:
+    radial-gradient(circle at 90% 0%, rgb(255 255 255 / 10%), transparent 20rem),
+    linear-gradient(120deg, #102d3a, #174b50);
+  color: #fff;
+}
+
+h1 {
+  margin: 0;
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.role {
+  margin: 14px 0 24px;
+  color: #f0c983;
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: 0.045em;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 22px;
+  color: #e2ece9;
+  font-size: 0.92rem;
+}
+
+.contact a {
+  color: inherit;
+  text-decoration-color: rgb(226 236 233 / 45%);
+  text-underline-offset: 3px;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+
+.contact a:hover {
+  color: #f0c983;
+  text-decoration-color: currentColor;
+}
+
+section {
+  margin-top: 37px;
+  padding-bottom: 27px;
+  border-bottom: 1px solid var(--line);
+}
+
+section:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 17px;
+  color: var(--accent-dark);
+  font-size: 0.84rem;
+  font-weight: 750;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+h2::after {
+  width: 42px;
+  height: 2px;
+  background: var(--accent);
+  content: "";
+}
+
+p {
+  margin: 0;
+}
+
+.entry {
+  margin-top: 21px;
+  padding-left: 17px;
+  border-left: 2px solid #dce9e5;
+}
+
+.entry:first-of-type {
+  margin-top: 0;
+}
+
+.entry-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: baseline;
+}
+
+h3 {
+  margin: 0;
+  color: #203d4b;
+  font-size: 1.04rem;
+  font-weight: 700;
+}
+
+.date,
+.subheading {
+  color: var(--muted);
+  font-size: 0.91rem;
+}
+
+ul {
+  margin: 9px 0 0;
+  padding-left: 20px;
+}
+
+li + li {
+  margin-top: 5px;
+}
+
+li::marker {
+  color: var(--accent-dark);
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skills li {
+  margin: 0;
+  padding: 6px 13px;
+  border: 1px solid #d8e6e2;
+  border-radius: 999px;
+  background: #f2f8f5;
+  color: #24544f;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.placeholder {
+  color: var(--muted);
+  font-style: italic;
+}
+
+@media (max-width: 700px) {
+  body {
+    padding: 0;
+  }
+
+  .cv {
+    padding: 0 26px 42px;
+    border: 0;
+    border-radius: 0;
+  }
+
+  header {
+    margin: 0 -26px;
+    padding: 48px 26px 34px;
+  }
+
+  .entry-heading {
+    display: block;
+  }
+}
+
+@media (max-width: 420px) {
+  body {
+    font-size: 15px;
+  }
+
+  .cv {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  header {
+    margin-right: -20px;
+    margin-left: -20px;
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .contact {
+    display: grid;
+    gap: 7px;
+  }
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  body {
+    padding: 0;
+    background: #fff;
+    font-size: 10.5pt;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .cv {
+    width: 100%;
+    padding: 0 12mm 12mm;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  header {
+    margin: 0 -12mm;
+    padding: 14mm 12mm 10mm;
+  }
+
+  section,
+  .entry {
+    break-inside: avoid;
+  }
+
+  a {
+    color: inherit;
+  }
+}
